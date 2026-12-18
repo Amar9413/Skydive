@@ -29,12 +29,12 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK and Build Tools
+      # GitHub-hosted Ubuntu runners already include Android command-line tools.
+      # Avoid setup-android@v3 here: it tries to install the retired "tools" package.
+      - name: Install Android SDK platform and Build Tools
         run: |
-          sdkmanager "platforms;android-37" "build-tools;37.0.0"
+          yes | sdkmanager --licenses
+          sdkmanager --install "platforms;android-37" "build-tools;37.0.0"
 
       - name: Run JavaScript tests
         run: node --test tests/*.test.mjs
